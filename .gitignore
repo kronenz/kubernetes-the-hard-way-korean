@@ -1,0 +1,42 @@
+# 인증서 및 키 파일
+*.pem
+*.key
+*.csr
+*.crt
+
+# kubeconfig 파일
+*.kubeconfig
+config
+
+# 암호화 키
+encryption-config.yaml
+*.encryption
+
+# 작업 디렉토리
+k8s-hard-way/
+certs/
+configs/
+encryption/
+
+# 로그 파일
+*.log
+audit.log
+
+# 임시 파일
+*.tmp
+*.bak
+*~
+
+# OS 파일
+.DS_Store
+Thumbs.db
+
+# IDE 파일
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 백업 파일
+*.backup
+

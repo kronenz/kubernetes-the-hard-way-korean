@@ -1,0 +1,28 @@
+[Unit]
+Description=etcd
+Documentation=https://github.com/coreos/etcd
+
+[Service]
+Type=notify
+ExecStart=/usr/local/bin/etcd \\
+  --name=controller \\
+  --data-dir=/var/lib/etcd \\
+  --listen-peer-urls=https://${CONTROLLER_IP}:2380 \\
+  --listen-client-urls=https://${CONTROLLER_IP}:2379,https://127.0.0.1:2379 \\
+  --advertise-client-urls=https://${CONTROLLER_IP}:2379 \\
+  --initial-advertise-peer-urls=https://${CONTROLLER_IP}:2380 \\
+  --initial-cluster=controller=https://${CONTROLLER_IP}:2380 \\
+  --cert-file=/var/lib/kubernetes/etcd.pem \\
+  --key-file=/var/lib/kubernetes/etcd-key.pem \\
+  --peer-cert-file=/var/lib/kubernetes/etcd.pem \\
+  --peer-key-file=/var/lib/kubernetes/etcd-key.pem \\
+  --trusted-ca-file=/var/lib/kubernetes/ca.pem \\
+  --peer-trusted-ca-file=/var/lib/kubernetes/ca.pem \\
+  --peer-client-cert-auth \\
+  --client-cert-auth
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+

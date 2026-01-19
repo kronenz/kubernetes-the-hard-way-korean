@@ -1,0 +1,32 @@
+# Kubernetes The Hard Way - AMD64 아키텍처용 다운로드 URL 목록
+# 이 파일은 튜토리얼에서 필요한 바이너리 파일들의 다운로드 URL을 포함합니다.
+
+# Kubernetes 바이너리 (v1.32.0)
+# 컨트롤 플레인 노드용
+https://storage.googleapis.com/kubernetes-release/release/v1.32.0/bin/linux/amd64/kube-apiserver
+https://storage.googleapis.com/kubernetes-release/release/v1.32.0/bin/linux/amd64/kube-controller-manager
+https://storage.googleapis.com/kubernetes-release/release/v1.32.0/bin/linux/amd64/kube-scheduler
+https://storage.googleapis.com/kubernetes-release/release/v1.32.0/bin/linux/amd64/kubectl
+
+# 워커 노드용
+https://storage.googleapis.com/kubernetes-release/release/v1.32.0/bin/linux/amd64/kubelet
+https://storage.googleapis.com/kubernetes-release/release/v1.32.0/bin/linux/amd64/kube-proxy
+
+# etcd (v3.6.0)
+https://github.com/etcd-io/etcd/releases/download/v3.6.0/etcd-v3.6.0-linux-amd64.tar.gz
+
+# containerd (v2.1.0)
+# containerd는 패키지 매니저를 통해 설치하는 것을 권장합니다
+# Ubuntu/Debian: apt-get install containerd.io
+# CentOS/RHEL: yum install containerd.io
+
+# CNI 플러그인 (v1.6.0)
+https://github.com/containernetworking/plugins/releases/download/v1.6.0/cni-plugins-linux-amd64-v1.6.0.tgz
+
+# cfssl (인증서 생성 도구)
+https://github.com/cloudflare/cfssl/releases/download/v1.6.4/cfssl_1.6.4_linux_amd64
+https://github.com/cloudflare/cfssl/releases/download/v1.6.4/cfssljson_1.6.4_linux_amd64
+
+# 사용 방법:
+# wget -q --show-progress --https-only --timestamping <URL>
+
